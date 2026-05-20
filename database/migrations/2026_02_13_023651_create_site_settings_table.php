@@ -11,11 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('statistics', function (Blueprint $table) {
+        // PENGAMAN: Hapus tabel jika sudah ada (mencegah error "table already exists")
+        Schema::dropIfExists('site_settings');
+
+        Schema::create('site_settings', function (Blueprint $table) {
             $table->id();
-            $table->string('label');
-            $table->integer('nilai');
-            $table->string('ikon')->nullable();
+            $table->string('key')->unique(); // ID pengaturan (contoh: 'inventory_pdf')
+            $table->text('value')->nullable(); // Nilai/Path file yang disimpan
             $table->timestamps();
         });
     }
@@ -25,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('statistics');
+        Schema::dropIfExists('site_settings');
     }
 };
